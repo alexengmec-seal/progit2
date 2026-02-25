@@ -1,0 +1,27 @@
+name: Build Pro Git Book PDF
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Asciidoctor
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ruby ruby-dev build-essential
+        sudo gem install asciidoctor asciidoctor-pdf
+
+    - name: Build PDF
+      run: asciidoctor-pdf -o progit.pdf progit.asc
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: progit-book
+        path: progit.pdf
